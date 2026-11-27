@@ -249,7 +249,7 @@ const Index = () => {
                 {/* Nền: chính poster được phóng to và làm mờ, phủ lớp navy */}
                 <img src={item.image} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />
                 <div className="absolute inset-0 bg-[hsl(var(--primary)/0.5)]" />
-                <div className="absolute inset-0 grid place-items-center p-6 pb-16 [container-type:size] xl:p-8 xl:pb-16">
+                <div className="absolute inset-0 grid place-items-center p-6 pb-5 pt-[68px] [container-type:size] xl:p-8 xl:pb-6 xl:pt-[72px]">
                   <img
                     src={item.image}
                     alt=""
@@ -276,9 +276,15 @@ const Index = () => {
             aria-label={`Phóng to poster ${nameOf(posterItem)}`}
             className="group absolute inset-0 cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--gold))]"
           >
-            <span className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors group-hover:bg-[hsl(220_50%_10%/0.75)]">
+            <span className="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors group-hover:bg-[hsl(220_50%_10%/0.75)]">
               <Expand className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" />
-              {shownPoster === activeIndex ? "Bấm để phóng to" : `${nameOf(posterItem)} · bấm để xem`}
+              {shownPoster === activeIndex ? (
+                "Bấm để phóng to"
+              ) : (
+                <>
+                  <span className="lg:max-xl:hidden">{nameOf(posterItem)} · </span>bấm để xem
+                </>
+              )}
             </span>
           </button>
 
