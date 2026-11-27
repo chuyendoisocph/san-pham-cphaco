@@ -50,7 +50,7 @@ const ZoneDetails = ({ item }: { item: CarouselItem }) => (
       <p className="font-serif text-xl font-medium italic leading-snug text-foreground/80">{item.tagline}</p>
     )}
     {item.highlights && item.highlights.length > 0 && (
-      <ul className="mt-4 space-y-2">
+      <ul className="mt-4 space-y-2 lg:mt-3">
         {item.highlights.map((h) => (
           <li key={h} className="flex gap-3 text-[15px] leading-snug text-foreground/85">
             <span aria-hidden="true" className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--gold))]" />
@@ -61,7 +61,7 @@ const ZoneDetails = ({ item }: { item: CarouselItem }) => (
     )}
     {item.note && <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.note}</p>}
     {item.specs && item.specs.length > 0 && (
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4">
+      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-border pt-4 lg:mt-4">
         {item.specs.map((s) => (
           <div key={s.label}>
             <dt className="text-xs text-muted-foreground">{s.label}</dt>
@@ -113,6 +113,17 @@ const PriceButton = ({ item, className }: { item: CarouselItem; className?: stri
       <Phone className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" /> Hỏi giá qua hotline
     </a>
   );
+
+/** Quay lại trang tham quan 360° của CPHA */
+/** Link 360° của khu: mở thẳng khu đó nếu khu có điểm chụp, không thì về trang 360° chung */
+const tourUrlOf = (item: CarouselItem) =>
+  item.tour360 ? `${TOUR_360_URL}?khu=${encodeURIComponent(item.tour360)}` : TOUR_360_URL;
+
+const TourButton = ({ item, className }: { item: CarouselItem; className?: string }) => (
+  <a href={tourUrlOf(item)} className={cn(btnBase, btnOutline, className)}>
+    <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Tham quan 360°
+  </a>
+);
 
 const ZaloButton = ({ className }: { className?: string }) =>
   ZALO ? (
@@ -249,7 +260,7 @@ const Index = () => {
                 {/* Nền: chính poster được phóng to và làm mờ, phủ lớp navy */}
                 <img src={item.image} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />
                 <div className="absolute inset-0 bg-[hsl(var(--primary)/0.5)]" />
-                <div className="absolute inset-0 grid place-items-center p-6 pb-5 pt-[68px] [container-type:size] xl:p-8 xl:pb-6 xl:pt-[72px]">
+                <div className="absolute inset-0 grid place-items-center p-6 pb-16 [container-type:size] xl:p-8 xl:pb-16">
                   <img
                     src={item.image}
                     alt=""
@@ -276,25 +287,11 @@ const Index = () => {
             aria-label={`Phóng to poster ${nameOf(posterItem)}`}
             className="group absolute inset-0 cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--gold))]"
           >
-            <span className="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors group-hover:bg-[hsl(220_50%_10%/0.75)]">
+            <span className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition-colors group-hover:bg-[hsl(220_50%_10%/0.75)]">
               <Expand className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" />
-              {shownPoster === activeIndex ? (
-                "Bấm để phóng to"
-              ) : (
-                <>
-                  <span className="lg:max-xl:hidden">{nameOf(posterItem)} · </span>bấm để xem
-                </>
-              )}
+              {shownPoster === activeIndex ? "Bấm để phóng to" : `${nameOf(posterItem)} · bấm để xem`}
             </span>
           </button>
-
-          {/* Quay lại trang tham quan 360° */}
-          <a
-            href={TOUR_360_URL}
-            className="absolute left-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[hsl(220_50%_10%/0.8)] focus-visible:ring-2 focus-visible:ring-[hsl(var(--gold))]"
-          >
-            <ArrowLeft className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" /> Quay lại Tham quan 360°
-          </a>
 
           {/* Thanh tiến trình tự chuyển */}
           {rotating && (
@@ -311,7 +308,7 @@ const Index = () => {
       <main className="rise-in flex min-h-dvh flex-col px-5 pb-32 pt-4 sm:px-10 sm:pb-8 sm:pt-8 lg:min-h-0 lg:overflow-y-auto lg:px-14 lg:py-6 xl:px-16">
         {/* Điện thoại: quay lại trang tham quan 360° */}
         <a
-          href={TOUR_360_URL}
+          href={tourUrlOf(active)}
           className="-ml-2 mb-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-sm font-medium text-primary transition-colors hover:bg-secondary sm:hidden"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Quay lại Tham quan 360°
@@ -327,14 +324,6 @@ const Index = () => {
           </div>
           <div className="hidden shrink-0 items-center gap-2 sm:flex">
             <a
-              href={TOUR_360_URL}
-              aria-label="Quay lại Tham quan 360°"
-              className="inline-flex min-h-11 lg:hidden items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold text-primary shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.35)] transition-[box-shadow,transform] hover:shadow-[inset_0_0_0_1px_hsl(var(--primary))] active:scale-[0.98]"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Tham quan 360°
-            </a>
-            <a
               href={HOTLINE_TEL}
               className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_hsl(var(--primary)/0.6)] transition-[background-color,transform] hover:bg-[hsl(219_60%_24%)] active:scale-[0.98] sm:inline-flex"
             >
@@ -344,7 +333,7 @@ const Index = () => {
           </div>
         </header>
 
-        <div className="mt-6 sm:mt-12 lg:mt-5">
+        <div className="mt-6 sm:mt-12 lg:mt-4">
           <span aria-hidden="true" className="mb-3 block h-0.5 w-10 rounded-full bg-[hsl(var(--gold))] sm:mb-5 lg:mb-4" />
           <h1 className="font-serif text-[2.125rem] font-semibold leading-none tracking-[-0.01em] text-primary sm:text-6xl lg:text-[2.5rem]">
             Các khu mộ tiêu biểu
@@ -355,7 +344,7 @@ const Index = () => {
         <div
           role="tablist"
           aria-label="Các khu"
-          className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 lg:mt-4 xl:grid-cols-3"
+          className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 lg:mt-3 xl:grid-cols-3"
         >
           {items.map((item, i) => {
             const isActive = i === activeIndex;
@@ -394,7 +383,7 @@ const Index = () => {
         </div>
 
         {/* ---------- Khu đang chọn ---------- */}
-        <section id="khu-dang-chon" role="tabpanel" aria-labelledby={`khu-tab-${active.id}`} className="mt-5 lg:mt-5">
+        <section id="khu-dang-chon" role="tabpanel" aria-labelledby={`khu-tab-${active.id}`} className="mt-5 lg:mt-4">
           {/* Điện thoại: tên khu, poster vuốt được, thông tin */}
           <div className="lg:hidden">
             <div key={`m-${active.id}`} className="detail-in mb-3">
@@ -472,6 +461,7 @@ const Index = () => {
             <div key={`d-${active.id}`} className="detail-in pt-5">
               <div className="mb-5 hidden gap-2 sm:flex">
                 <PriceButton item={active} className="flex-1" />
+                <TourButton item={active} className="flex-1" />
                 <ZaloButton className="flex-1" />
               </div>
               <ZoneDetails item={active} />
@@ -480,11 +470,23 @@ const Index = () => {
           </div>
 
           {/* Máy tính: thông tin khu đang chọn */}
-          <div key={active.id} className="detail-in hidden border-t border-border pt-5 lg:block">
-            <div className="mb-4 flex items-end justify-between gap-6">
-              <ZoneHeading item={active} size="lg" />
+          <div key={active.id} className="detail-in hidden border-t border-border pt-4 lg:block">
+            <h2 className="font-serif text-4xl font-semibold leading-none tracking-[-0.01em] text-primary">
+              {nameOf(active)}
+            </h2>
+            <div className="mb-3 mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p className="min-w-0 text-sm text-muted-foreground">
+                {labelOf(active)}
+                {active.priceFrom && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <span className="font-semibold text-primary">{active.priceFrom}</span>
+                  </>
+                )}
+              </p>
               <div className="flex shrink-0 gap-2">
                 <ZaloButton />
+                <TourButton item={active} />
                 <PriceButton item={active} className="px-6" />
               </div>
             </div>
@@ -492,7 +494,7 @@ const Index = () => {
           </div>
         </section>
 
-        <footer className="mt-auto pt-10 text-xs text-muted-foreground lg:pt-4">
+        <footer className="mt-auto pt-10 text-xs text-muted-foreground lg:pt-3">
           Công ty CP Đầu tư Xây dựng Chánh Phú Hòa
         </footer>
       </main>

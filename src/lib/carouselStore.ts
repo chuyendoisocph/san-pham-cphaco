@@ -22,6 +22,8 @@ export interface CarouselItem {
   link: string;
   /** Giá khởi điểm hiện cạnh tên khu, vd "Giá từ 350 triệu". Để trống thì không hiện. */
   priceFrom?: string;
+  /** Mã điểm chụp của khu trong tour 360° (hoavien360.pages.dev/?khu=...). Để trống thì về trang 360° chung. */
+  tour360?: string;
   /** Nhãn nổi bật, vd "Đang mở bán". Khu đầu danh sách được ưu tiên hiển thị. */
   status?: string;
 
@@ -42,6 +44,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "6",
     name: "Phúc Mãn Linh Trang",
+    tour360: "toan-canh-2",
     title: "KHU MỘ GIA TỘC",
     image: image6,
     link: "https://docs.google.com/spreadsheets/d/18D0VVeUmdOZgY0G13Rh7ZXwB0WO5lVwWqUu3cysx_-Q/edit?gid=0#gid=0",
@@ -86,6 +89,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "2",
     name: "Linh Hoa Tuệ Đàn",
+    tour360: "linh-hoa-tue-dan",
     title: "GÓI CAO CẤP",
     image: image2,
     link: "https://docs.google.com/spreadsheets/d/1SPbKyMrC-F8TV2RlYpbbBPaH0tJHtnwd9n9-fr6KbWc",
@@ -107,6 +111,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "3",
     name: "Khu Đại Lộ Vĩnh Hằng",
+    tour360: "dai-lo-vinh-hang",
     title: "GÓI TRANG TRỌNG",
     image: image3,
     link: "https://docs.google.com/spreadsheets/d/11Ovj2RiXLrxDGiRgeXnsNbt2K7OvdQjp4WTlkQDJC3Q/edit?usp=sharing",
@@ -189,6 +194,7 @@ export function getItems(): CarouselItem[] {
           ...item,
           name: item.name ?? d.name,
           priceFrom: item.priceFrom ?? d.priceFrom,
+          tour360: item.tour360 ?? d.tour360,
           kind: item.kind ?? d.kind,
           tagline: item.tagline ?? d.tagline,
           highlights: item.highlights ?? d.highlights,
