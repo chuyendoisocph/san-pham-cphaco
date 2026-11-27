@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, MessageCircle, Phone, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Expand, MessageCircle, Phone, X, ZoomIn, ZoomOut } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { getItems, type CarouselItem } from "@/lib/carouselStore";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ const AUTO_MS = 6000;
 
 const HOTLINE = "0818 555 444";
 const HOTLINE_TEL = "tel:0818555444";
+/** Trang tham quan 360° của CPHA, nơi khách bấm link sang trang này */
+const TOUR_360_URL = "https://www.cphaco.com/tham-quan-360";
 /** Số Zalo tư vấn, vd "0818555444". Để trống thì không hiện nút Zalo. */
 const ZALO: string = "";
 
@@ -280,6 +282,14 @@ const Index = () => {
             </span>
           </button>
 
+          {/* Quay lại trang tham quan 360° */}
+          <a
+            href={TOUR_360_URL}
+            className="absolute left-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(220_50%_10%/0.55)] px-4 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-[hsl(220_50%_10%/0.8)] focus-visible:ring-2 focus-visible:ring-[hsl(var(--gold))]"
+          >
+            <ArrowLeft className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" /> Quay lại Tham quan 360°
+          </a>
+
           {/* Thanh tiến trình tự chuyển */}
           {rotating && (
             <span
@@ -293,6 +303,14 @@ const Index = () => {
       </section>
 
       <main className="rise-in flex min-h-dvh flex-col px-5 pb-32 pt-4 sm:px-10 sm:pb-8 sm:pt-8 lg:min-h-0 lg:overflow-y-auto lg:px-14 lg:py-6 xl:px-16">
+        {/* Điện thoại: quay lại trang tham quan 360° */}
+        <a
+          href={TOUR_360_URL}
+          className="-ml-2 mb-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-full px-2 text-sm font-medium text-primary transition-colors hover:bg-secondary sm:hidden"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Quay lại Tham quan 360°
+        </a>
+
         <header className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img src={logo} alt="Logo CPHA Co." className="h-11 w-11 object-contain sm:h-12 sm:w-12" />
@@ -301,13 +319,23 @@ const Index = () => {
               <p className="text-xs text-muted-foreground">Nơi cuộc sống vĩnh hằng</p>
             </div>
           </div>
-          <a
-            href={HOTLINE_TEL}
-            className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_hsl(var(--primary)/0.6)] transition-[background-color,transform] hover:bg-[hsl(219_60%_24%)] active:scale-[0.98] sm:inline-flex"
-          >
-            <Phone className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" />
-            <span className="[font-variant-numeric:tabular-nums]">{HOTLINE}</span>
-          </a>
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <a
+              href={TOUR_360_URL}
+              aria-label="Quay lại Tham quan 360°"
+              className="inline-flex min-h-11 lg:hidden items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold text-primary shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.35)] transition-[box-shadow,transform] hover:shadow-[inset_0_0_0_1px_hsl(var(--primary))] active:scale-[0.98]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Tham quan 360°
+            </a>
+            <a
+              href={HOTLINE_TEL}
+              className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_hsl(var(--primary)/0.6)] transition-[background-color,transform] hover:bg-[hsl(219_60%_24%)] active:scale-[0.98] sm:inline-flex"
+            >
+              <Phone className="h-4 w-4 text-[hsl(var(--gold))]" aria-hidden="true" />
+              <span className="[font-variant-numeric:tabular-nums]">{HOTLINE}</span>
+            </a>
+          </div>
         </header>
 
         <div className="mt-6 sm:mt-12 lg:mt-5">
