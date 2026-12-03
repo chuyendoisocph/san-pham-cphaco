@@ -44,7 +44,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "6",
     name: "Phúc Mãn Linh Trang",
-    tour360: "toan-canh-2",
+    tour360: "phuc-man-linh-trang-3",
     title: "KHU MỘ GIA TỘC",
     image: image6,
     link: "https://docs.google.com/spreadsheets/d/18D0VVeUmdOZgY0G13Rh7ZXwB0WO5lVwWqUu3cysx_-Q/edit?gid=0#gid=0",
@@ -67,6 +67,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "1",
     name: "Song Thân",
+    tour360: "song-than",
     title: "GÓI CAO CẤP",
     image: image1,
     link: "https://docs.google.com/spreadsheets/d/1gH_jU_s6lUum9Gxe_-vsUpQVAsOlxrK6xBLFEnOIHU0",
@@ -134,6 +135,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "4",
     name: "Trúc Lâm Bích Thuỷ",
+    tour360: "khu-g4",
     title: "GÓI CAO CẤP",
     image: image4,
     link: "https://docs.google.com/spreadsheets/d/10YzOblpNjtrp4RxjnW0kRNx7INHqOcTm_FojQTAUvvo",
@@ -156,6 +158,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "5",
     name: "Long Phụng Minh Đồ",
+    tour360: "khu-long-phung",
     title: "GÓI TIÊU CHUẨN",
     image: image5,
     link: "https://docs.google.com/spreadsheets/d/13D10I1H5rV4xkLfCQdNiJ3VhYaDZe-ws8uwxXxJUl_Q/edit?usp=sharing",
