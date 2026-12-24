@@ -24,6 +24,10 @@ export interface CarouselItem {
   priceFrom?: string;
   /** Mã điểm chụp của khu trong tour 360° (hoavien360.pages.dev/?khu=...). Để trống thì về trang 360° chung. */
   tour360?: string;
+  /** Nhóm khu trên trang chủ, phải là một giá trị trong ZONE_GROUPS */
+  group?: string;
+  /** Một dòng ngắn dưới tên khu trong danh sách chọn khu */
+  pitch?: string;
   /** Nhãn nổi bật, vd "Đang mở bán". Khu đầu danh sách được ưu tiên hiển thị. */
   status?: string;
 
@@ -40,9 +44,14 @@ export interface CarouselItem {
   specs?: ZoneSpec[];
 }
 
+/** Thứ tự các nhóm khu trên trang chủ */
+export const ZONE_GROUPS = ["Số lượng giới hạn", "Được tin chọn nhiều", "Tuyển chọn cao cấp"];
+
 const DEFAULT_ITEMS: CarouselItem[] = [
   {
     id: "6",
+    group: "Số lượng giới hạn",
+    pitch: "Còn 55/330 lô, quỹ đất trên trục chính có hạn",
     name: "Phúc Mãn Linh Trang",
     tour360: "phuc-man-linh-trang-3",
     title: "KHU MỘ GIA TỘC",
@@ -65,75 +74,9 @@ const DEFAULT_ITEMS: CarouselItem[] = [
     ],
   },
   {
-    id: "1",
-    name: "Song Thân",
-    tour360: "song-than",
-    title: "GÓI CAO CẤP",
-    image: image1,
-    link: "https://docs.google.com/spreadsheets/d/1gH_jU_s6lUum9Gxe_-vsUpQVAsOlxrK6xBLFEnOIHU0",
-    status: "",
-    kind: "Mộ song thân",
-    tagline: "Không gian gia tộc – Tôn vinh Song Thân – Kết nối nhiều thế hệ",
-    highlights: [
-      "Quy hoạch liền kề, đồng bộ kiến trúc, tạo nên quần thể đẳng cấp.",
-      "Khu mộ song thân trong không gian nhà thờ họ tộc.",
-      "Tích hợp không gian lưu cốt nhiều thế hệ, quy tụ gia đình.",
-      "Vị trí trung tâm dự án, quỹ đất giá trị cao, giới hạn số lượng.",
-    ],
-    note: "Ưu tiên quý khách quan tâm thiết kế riêng biệt theo dấu ấn từng gia tộc.",
-    specs: [
-      { label: "Diện tích tiêu chuẩn", value: "66 m²" },
-      { label: "An táng, lưu cốt tối đa", value: "10 phần" },
-      { label: "Đường chính", value: "6 m" },
-    ],
-  },
-  {
-    id: "2",
-    name: "Linh Hoa Tuệ Đàn",
-    tour360: "linh-hoa-tue-dan",
-    title: "GÓI CAO CẤP",
-    image: image2,
-    link: "https://docs.google.com/spreadsheets/d/1SPbKyMrC-F8TV2RlYpbbBPaH0tJHtnwd9n9-fr6KbWc",
-    status: "",
-    kind: "Mộ đơn – đôi",
-    tagline: "Huyệt mộ chuẩn phong thuỷ – Đón vượng khí trọn đời",
-    highlights: [
-      "Dễ dàng tìm vị trí “Toạ cát – Hướng cát”.",
-      "Trung tâm tổ chức lễ hội tâm linh lớn hằng năm.",
-    ],
-    note: "Ưu tiên khách hàng quan tâm chuyên sâu về chọn hướng huyệt mộ theo phong thuỷ.",
-    specs: [
-      { label: "Diện tích tiêu chuẩn", value: "10,87 m²/phần mộ" },
-      { label: "Đường chính", value: "Đại lộ Vĩnh Hằng" },
-      { label: "Đường nội khu", value: "5,2 m" },
-      { label: "Đường giữa hai hàng mộ", value: "2 m" },
-    ],
-  },
-  {
-    id: "3",
-    name: "Khu Đại Lộ Vĩnh Hằng",
-    tour360: "dai-lo-vinh-hang",
-    title: "GÓI TRANG TRỌNG",
-    image: image3,
-    link: "https://docs.google.com/spreadsheets/d/11Ovj2RiXLrxDGiRgeXnsNbt2K7OvdQjp4WTlkQDJC3Q/edit?usp=sharing",
-    status: "",
-    kind: "Mộ đơn – đôi",
-    tagline: "Vị trí trung tâm – Dễ thăm viếng – Gần trọn tâm linh",
-    highlights: [
-      "Gần cổng chính Hoa Viên 200 m.",
-      "Kề cận các công trình tâm linh giá trị cao, quy hoạch hợp lý.",
-      "Di chuyển thuận tiện, dễ tìm, dễ đến.",
-    ],
-    note: "Ưu tiên quý khách quan tâm thuận tiện thăm viếng người thân.",
-    specs: [
-      { label: "Diện tích tiêu chuẩn", value: "11,63 m²/phần mộ" },
-      { label: "Đường chính", value: "Trục thần đạo Đại Lộ Vĩnh Hằng" },
-      { label: "Đường nội khu", value: "4 – 6 m" },
-      { label: "Đường giữa hai hàng mộ", value: "2 m" },
-    ],
-  },
-  {
     id: "4",
+    group: "Số lượng giới hạn",
+    pitch: "Còn 63/283 khuôn viên, có rừng tre và suối",
     name: "Trúc Lâm Bích Thuỷ",
     tour360: "khu-g4",
     title: "GÓI CAO CẤP",
@@ -156,7 +99,34 @@ const DEFAULT_ITEMS: CarouselItem[] = [
     ],
   },
   {
+    id: "3",
+    group: "Được tin chọn nhiều",
+    pitch: "Đã bán 1.532/2.249 mộ, cách cổng chính 200 m",
+    name: "Khu Đại Lộ Vĩnh Hằng",
+    tour360: "dai-lo-vinh-hang",
+    title: "GÓI TRANG TRỌNG",
+    image: image3,
+    link: "https://docs.google.com/spreadsheets/d/11Ovj2RiXLrxDGiRgeXnsNbt2K7OvdQjp4WTlkQDJC3Q/edit?usp=sharing",
+    status: "",
+    kind: "Mộ đơn – đôi",
+    tagline: "Vị trí trung tâm – Dễ thăm viếng – Gần trọn tâm linh",
+    highlights: [
+      "Gần cổng chính Hoa Viên 200 m.",
+      "Kề cận các công trình tâm linh giá trị cao, quy hoạch hợp lý.",
+      "Di chuyển thuận tiện, dễ tìm, dễ đến.",
+    ],
+    note: "Ưu tiên quý khách quan tâm thuận tiện thăm viếng người thân.",
+    specs: [
+      { label: "Diện tích tiêu chuẩn", value: "11,63 m²/phần mộ" },
+      { label: "Đường chính", value: "Trục thần đạo Đại Lộ Vĩnh Hằng" },
+      { label: "Đường nội khu", value: "4 – 6 m" },
+      { label: "Đường giữa hai hàng mộ", value: "2 m" },
+    ],
+  },
+  {
     id: "5",
+    group: "Được tin chọn nhiều",
+    pitch: "Đã bán 1.924/2.424 mộ, gói tiêu chuẩn, giá tốt",
     name: "Long Phụng Minh Đồ",
     tour360: "khu-long-phung",
     title: "GÓI TIÊU CHUẨN",
@@ -179,6 +149,55 @@ const DEFAULT_ITEMS: CarouselItem[] = [
       { label: "Đường giữa hai hàng mộ", value: "2 m" },
     ],
   },
+  {
+    id: "2",
+    group: "Tuyển chọn cao cấp",
+    pitch: "Gói cao cấp, dễ chọn hướng theo phong thủy",
+    name: "Linh Hoa Tuệ Đàn",
+    tour360: "linh-hoa-tue-dan",
+    title: "GÓI CAO CẤP",
+    image: image2,
+    link: "https://docs.google.com/spreadsheets/d/1SPbKyMrC-F8TV2RlYpbbBPaH0tJHtnwd9n9-fr6KbWc",
+    status: "",
+    kind: "Mộ đơn – đôi",
+    tagline: "Huyệt mộ chuẩn phong thuỷ – Đón vượng khí trọn đời",
+    highlights: [
+      "Dễ dàng tìm vị trí “Toạ cát – Hướng cát”.",
+      "Trung tâm tổ chức lễ hội tâm linh lớn hằng năm.",
+    ],
+    note: "Ưu tiên khách hàng quan tâm chuyên sâu về chọn hướng huyệt mộ theo phong thuỷ.",
+    specs: [
+      { label: "Diện tích tiêu chuẩn", value: "10,87 m²/phần mộ" },
+      { label: "Đường chính", value: "Đại lộ Vĩnh Hằng" },
+      { label: "Đường nội khu", value: "5,2 m" },
+      { label: "Đường giữa hai hàng mộ", value: "2 m" },
+    ],
+  },
+  {
+    id: "1",
+    group: "Tuyển chọn cao cấp",
+    pitch: "Gói cao cấp, ở trung tâm, kiến trúc đồng bộ",
+    name: "Song Thân",
+    tour360: "song-than",
+    title: "GÓI CAO CẤP",
+    image: image1,
+    link: "https://docs.google.com/spreadsheets/d/1gH_jU_s6lUum9Gxe_-vsUpQVAsOlxrK6xBLFEnOIHU0",
+    status: "",
+    kind: "Mộ song thân",
+    tagline: "Không gian gia tộc – Tôn vinh Song Thân – Kết nối nhiều thế hệ",
+    highlights: [
+      "Quy hoạch liền kề, đồng bộ kiến trúc, tạo nên quần thể đẳng cấp.",
+      "Khu mộ song thân trong không gian nhà thờ họ tộc.",
+      "Tích hợp không gian lưu cốt nhiều thế hệ, quy tụ gia đình.",
+      "Vị trí trung tâm dự án, quỹ đất giá trị cao, giới hạn số lượng.",
+    ],
+    note: "Ưu tiên quý khách quan tâm thiết kế riêng biệt theo dấu ấn từng gia tộc.",
+    specs: [
+      { label: "Diện tích tiêu chuẩn", value: "66 m²" },
+      { label: "An táng, lưu cốt tối đa", value: "10 phần" },
+      { label: "Đường chính", value: "6 m" },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "carousel_items_v2";
@@ -198,6 +217,8 @@ export function getItems(): CarouselItem[] {
           name: item.name ?? d.name,
           priceFrom: item.priceFrom ?? d.priceFrom,
           tour360: item.tour360 ?? d.tour360,
+          group: item.group ?? d.group,
+          pitch: item.pitch ?? d.pitch,
           kind: item.kind ?? d.kind,
           tagline: item.tagline ?? d.tagline,
           highlights: item.highlights ?? d.highlights,

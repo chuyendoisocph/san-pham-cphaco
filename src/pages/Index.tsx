@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Expand, MessageCircle, Phone, X, ZoomIn, ZoomOut } from "lucide-react";
 import logo from "@/assets/logo.png";
-import { getItems, type CarouselItem } from "@/lib/carouselStore";
+import { getItems, ZONE_GROUPS, type CarouselItem } from "@/lib/carouselStore";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -74,6 +74,14 @@ const ZoneDetails = ({ item }: { item: CarouselItem }) => (
 );
 
 /** Tên khu, loại khu và giá khởi điểm (nếu có) */
+/** Xếp khu theo thứ tự nhóm; khu chưa có nhóm nằm cuối */
+const groupRank = (item: CarouselItem) => {
+  const r = ZONE_GROUPS.indexOf(item.group ?? "");
+  return r === -1 ? ZONE_GROUPS.length : r;
+};
+const sortByGroup = (list: CarouselItem[]) =>
+  list.map((item, i) => ({ item, i })).sort((a, b) => groupRank(a.item) - groupRank(b.item) || a.i - b.i).map((x) => x.item);
+
 const ZoneHeading = ({ item, size }: { item: CarouselItem; size: "sm" | "lg" }) => (
   <div className="min-w-0">
     <h2
@@ -95,6 +103,37 @@ const ZoneHeading = ({ item, size }: { item: CarouselItem; size: "sm" | "lg" }) 
     </p>
   </div>
 );
+
+/** Dải chữ ở đáy poster: nhóm khu và dòng mô tả ngắn */
+const PosterCaption = ({
+  item,
+  className,
+  pitchClassName,
+  children,
+}: {
+  item: CarouselItem;
+  className?: string;
+  pitchClassName?: string;
+  children?: React.ReactNode;
+}) => {
+  if (!item.group && !item.pitch && !children) return null;
+  return (
+    <div
+      className={cn(
+        "pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[hsl(220_50%_10%/0.92)] via-[hsl(220_50%_10%/0.78)] to-transparent text-left",
+        className,
+      )}
+    >
+      <div key={item.id} className="detail-in">
+        {item.group && (
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.08em] text-[hsl(var(--gold))]">{item.group}</p>
+        )}
+        {item.pitch && <p className={cn("font-semibold leading-snug text-white", pitchClassName)}>{item.pitch}</p>}
+      </div>
+      {children}
+    </div>
+  );
+};
 
 const btnBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius)] px-5 text-sm font-semibold transition-[background-color,transform,box-shadow] active:scale-[0.98]";
@@ -138,7 +177,7 @@ const ZaloButton = ({ className }: { className?: string }) =>
   ) : null;
 
 const Index = () => {
-  const [items] = useState(() => getItems());
+  const [items] = useState(() => sortByGroup(getItems()));
   const n = items.length;
   /** Khu đang chọn: luôn bắt đầu ở khu đầu tiên (Phúc Mãn Linh Trang) */
   const [activeIndex, setActiveIndex] = useState(0);
@@ -261,14 +300,15 @@ const Index = () => {
                 <img src={item.image} alt="" className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl" />
                 <div className="absolute inset-0 bg-[hsl(var(--primary)/0.5)]" />
                 <div className="absolute inset-0 grid place-items-center p-6 pb-16 [container-type:size] xl:p-8 xl:pb-16">
-                  <img
-                    src={item.image}
-                    alt=""
+                  <div
                     className={cn(
-                      "aspect-[4/5] h-[min(100cqh,125cqw)] w-auto rounded-[var(--radius)] object-cover shadow-[0_28px_60px_-18px_rgb(8_18_40/0.7)] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "relative aspect-[4/5] h-[min(100cqh,125cqw)] w-auto overflow-hidden rounded-[var(--radius)] shadow-[0_28px_60px_-18px_rgb(8_18_40/0.7)] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
                       isShown ? "scale-100" : "scale-[0.97]",
                     )}
-                  />
+                  >
+                    <img src={item.image} alt="" className="h-full w-full object-cover" />
+                    <PosterCaption item={item} className="px-6 pb-5 pt-20" pitchClassName="text-lg" />
+                  </div>
                 </div>
               </div>
             );
@@ -453,9 +493,11 @@ const Index = () => {
               <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[hsl(220_50%_10%/0.55)] px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm [font-variant-numeric:tabular-nums]">
                 {activeIndex + 1} / {n}
               </span>
-              <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[hsl(220_50%_10%/0.55)] px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-                <Expand className="h-3.5 w-3.5 text-[hsl(var(--gold))]" aria-hidden="true" /> Chạm để phóng to
-              </span>
+              <PosterCaption item={active} className="px-4 pb-3 pt-14 sm:px-6 sm:pb-5 sm:pt-20" pitchClassName="text-[15px] sm:text-lg">
+                <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-white/80">
+                  <Expand className="h-3.5 w-3.5 text-[hsl(var(--gold))]" aria-hidden="true" /> Chạm để phóng to
+                </p>
+              </PosterCaption>
             </div>
 
             <div key={`d-${active.id}`} className="detail-in pt-5">
